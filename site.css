@@ -345,7 +345,7 @@ nav a {
   margin:0 0 1rem;
 }
 
-.card a,.case a {
+.card a {
   font-weight:650;
   color:var(--violet);
   margin-top:auto;
@@ -377,47 +377,22 @@ nav a {
   background:#e9e7f5;
 }
 
-.cases {
-  border-top:1px solid #a8a3be;
+.approach {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr);
+  align-items: baseline;
+  gap: 1rem 3rem;
 }
-
-.case {
-  border-bottom:1px solid #a8a3be;
+.approach h2 {
+  margin: 0;
+  font: 700 clamp(2.8rem, 5vw, 4.7rem)/.96 var(--display);
+  letter-spacing: -.015em;
 }
-
-.case summary {
-  list-style:none;
-  cursor:pointer;
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:1rem;
-  align-items:center;
-  padding:1.05rem 0;
-  font:700 clamp(1.55rem,3vw,2.15rem) var(--display);
-}
-
-.case summary::-webkit-details-marker {
-  display:none;
-}
-
-.case summary:after {
-  content:"+";
-  font:400 1.55rem system-ui;
-  color:var(--violet);
-}
-
-.case[open] summary:after {
-  content:"−";
-}
-
-.case p {
-  max-width:78ch;
-  margin:0 0 1.25rem;
-  line-height:1.65;
-}
-
-.case strong {
-  color:var(--violet);
+.approach p {
+  max-width: 60ch;
+  margin: 0;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.55;
 }
 
 .timeline {
@@ -640,7 +615,7 @@ nav a {
   left:1.5rem;
   display:grid;
 }
-.cover-story strong, .credit h3, .balance h3 {
+.cover-story strong, .credit h3 {
   font-family:var(--display);
   line-height:1.02;
 }
@@ -674,15 +649,8 @@ nav a {
 .stores {display:flex;flex-wrap:wrap;gap:0 1rem;margin:.6rem 0 0}
 .stores a {display:inline-flex;align-items:center;min-height:36px;font-size:.9rem;font-weight:650}
 .other-games {padding-top:0}
-.workflow-grid {display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:start}
-.balance {background:#242339;color:#fff;padding:clamp(1.3rem,3vw,2.5rem);border-radius:.5rem}
-.balance h3 {font-size:clamp(2.1rem,3.6vw,3.5rem);margin:0}
-.balance p {color:#eeedf5}
-.balance dl {margin:1.3rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.8rem 1rem}
-.balance dt {font-weight:700;color:var(--lime)}
-.balance dd {margin:0}
 @media(max-width:800px) {
-  .credits, .workflow-grid {grid-template-columns:1fr}
+  .credits, .approach {grid-template-columns:1fr}
   .credit {grid-template-columns:minmax(90px,23%) 1fr}
   .cover-story {min-height:240px}
 }
@@ -691,6 +659,4 @@ nav a {
   .credit {gap:.8rem}
   .stores a {min-height:44px}
   .hero-grid {padding-bottom:1.7rem}
-  .balance dl {grid-template-columns:1fr;gap:.25rem}
-  .balance dd + dt {margin-top:.55rem}
 }
